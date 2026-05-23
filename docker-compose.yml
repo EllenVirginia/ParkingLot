@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    command: ["postgres", "-c", "log_statement=all"]
+    container_name: parkinglot_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: parkinglot_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - parkinglot_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d parkinglot_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  parkinglot_postgres_data:
